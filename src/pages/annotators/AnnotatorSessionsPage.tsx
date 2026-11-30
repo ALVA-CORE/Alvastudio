@@ -104,6 +104,10 @@ export default function AnnotatorSessionsPage() {
 
   const narrationOpen = dashboard?.open_narration_claims ?? 0;
   const narrationLimit = dashboard?.narration_claim_limit ?? null;
+  /* No limit (an admin) is never full. */
+  const deskFull = onNarrations
+    ? narrationLimit !== null && narrationOpen >= narrationLimit
+    : claimLimit !== null && openClaims >= claimLimit;
 
   const handleClaim = async () => {
     const annotationId = await claimNext();
@@ -231,14 +235,13 @@ export default function AnnotatorSessionsPage() {
         <div className="flex items-center gap-2.5">
           <h1 className="text-2xl font-semibold text-foreground">Sessions</h1>
 
-          {/* An annotator may hold two at once. Shown here rather than on the
-              button, which stays live: the cap is a fact about their desk,
-              and the API says the rest if they reach for a third. */}
+          {/* How full their desk is. The server deals work onto it every five
+              minutes (30 Nov), up to the limit. */}
           {(onNarrations ? narrationLimit : claimLimit) != null ? (
             <span
               className={cn(
                 "rounded-full px-2.5 py-1 text-[11px] font-medium",
-                (onNarrations ? narrationOpen >= (narrationLimit ?? 0) : openClaims >= (claimLimit ?? 0))
+                deskFull
                   ? "bg-amber-500/15 text-amber-300"
                   : "bg-alva-surface text-muted-foreground"
               )}
@@ -253,17 +256,17 @@ export default function AnnotatorSessionsPage() {
           ) : null}
         </div>
 
-        {/* The backend hands work out by claim, not assignment, so taking the
-            next session is an explicit action rather than something that
-            happens on load. */}
+        {/* For between the server's passes, below the limit. At it, the API
+            would only refuse, so the button says why instead. */}
         <TextureButton
           variant="alva"
           size="sm"
           className="w-auto shrink-0"
           onClick={onNarrations ? () => void narrations.take() : handleClaim}
           loading={onNarrations ? narrations.isTaking : isClaiming}
+          disabled={deskFull}
         >
-          {onNarrations ? "Claim next narration" : "Claim next session"}
+          {deskFull ? "Your desk is full" : onNarrations ? "Claim next narration" : "Claim next session"}
         </TextureButton>
       </header>
 
