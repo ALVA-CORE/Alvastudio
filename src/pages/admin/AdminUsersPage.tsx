@@ -79,7 +79,7 @@ export default function AdminUsersPage() {
     approve,
     remove,
   } = useAdminUsers();
-  /* Deactivated admins count too: the API caps every admin account at three. */
+  /* Deactivated admins count too, toward the API's cap (`MAX_ADMINS`). */
   const adminsFull = users.filter((user) => user.role === "admin").length >= MAX_ADMINS;
   const [roleFilter, setRoleFilter] = useState<RoleFilter>("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");

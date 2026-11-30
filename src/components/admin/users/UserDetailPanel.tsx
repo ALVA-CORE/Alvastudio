@@ -95,7 +95,7 @@ export function UserDetailPanel({
   onApprove: (user: AdminUser) => void;
   onDelete: (user: AdminUser, blockEmail: boolean) => void;
   onSave: (user: AdminUser, draft: UserDraft) => void;
-  /** Three admins exist, so Admin is greyed out in the role picker. */
+  /** The admin cap is reached, so Admin is greyed out in the role picker. */
   adminsFull?: boolean;
 }) {
   const [tab, setTab] = useState("profile");

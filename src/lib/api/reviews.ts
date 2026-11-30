@@ -77,8 +77,6 @@ export const submitReview = (payload: {
   q_natural_intelligible?: ApiQualityAnswer;
   verdict: ApiVerdict;
   notes?: string | null;
-  /** Narrations only; a 422 on a sentence. */
-  q_read_as_prompt?: boolean;
   /** A junk flag: `verdict` must be `reject`. */
   flag?: ApiFlagIn;
 }) => apiFetch<ApiReviewResult>("/reviews", { method: "POST", body: payload });

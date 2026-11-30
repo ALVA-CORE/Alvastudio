@@ -40,8 +40,6 @@ export type QualityAnswers = {
   matchesPrompt: TriStateAnswer;
   natural: TriStateAnswer;
   verdict: ReviewVerdict | "";
-  /** Stimuli only: was the topic read out like a prompt (paid ₦10, as a sentence)? */
-  readAsPrompt?: "yes" | "no" | "";
 };
 
 export const QUALITY_QUESTIONS = [

@@ -333,7 +333,7 @@ describe("intern approval", () => {
 });
 
 describe("the role picker", () => {
-  it("greys out Admin once three admins exist, but not for one already", () => {
+  it("greys out Admin at the admin cap, but not for one already", () => {
     expect(roleOptions(true).find((option) => option.value === "admin")).toMatchObject({ disabled: true });
     expect(roleOptions(true, "admin").find((option) => option.value === "admin")).toMatchObject({ disabled: false });
     expect(roleOptions(false).find((option) => option.value === "admin")).toMatchObject({ disabled: false });
