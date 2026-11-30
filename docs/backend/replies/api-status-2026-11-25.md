@@ -14,8 +14,8 @@ Asks live in [`endpoints-needed.md`](../endpoints-needed.md), never here.
 | 3 Three admins | Nothing to change: a 409 `admin_limit` shows its `detail` when creating or editing an account. The Admin role isn't greyed out in the pickers. |
 | 4 History | Nothing to change: the tab shows the API's sentences. |
 
-## Not done
+## Done later
 
-| What | Why |
+| What | When |
 | --- | --- |
-| The three new `TestEmailKind` values | The test-email screen sends a saved communication, not a `kind`. |
+| The three new `TestEmailKind` values | 30 Nov: the email panel's Sent tab sends a test of any `kind`, all 18. |

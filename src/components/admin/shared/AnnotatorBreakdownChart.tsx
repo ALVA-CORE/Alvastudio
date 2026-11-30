@@ -53,7 +53,7 @@ export function AnnotatorBreakdownChart({
     <div className="flex h-full min-h-0 flex-col items-center justify-center gap-2">
       <SunburstChart
         data={data}
-        size={168}
+        size={260}
         padding={2}
         focusId={focusId}
         onFocusChange={setFocusId}
@@ -67,11 +67,13 @@ export function AnnotatorBreakdownChart({
         ))}
         <SunburstCenter />
         {isDrilled ? <SunburstLabels fontSize={10} /> : null}
-        <SunburstHint className="mt-1 min-h-4 text-center text-[10px] text-muted-foreground">
+        {/* Wider than the chart, centred under it, so a name fits on one line. */}
+        <SunburstHint className="relative left-1/2 mt-2 min-h-4 w-max max-w-[min(36rem,90vw)] -translate-x-1/2 truncate text-center text-xs text-muted-foreground">
           {({ hoveredArc, focus }) => {
             if (hoveredArc) {
               const share = Math.round((hoveredArc.value / total) * 100);
-              return `${hoveredArc.trail.join(" › ")} · ${share}%`;
+              /* Without the root, "Annotators", which every slice shares. */
+              return `${hoveredArc.trail.slice(1).join(" › ")} · ${share}%`;
             }
             return focus.depth === 0 ? "" : "Click the centre to zoom out";
           }}

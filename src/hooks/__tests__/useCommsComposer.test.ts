@@ -13,7 +13,7 @@ vi.mock("@/lib/api/communications", () => ({
     email_available: true,
   })),
   sendCommunication: vi.fn(),
-  sendTestEmail: (id: string) => sendTestEmail(id),
+  sendTestEmail: (body: unknown) => sendTestEmail(body),
 }));
 
 const { useCommsComposer } = await import("../useCommsComposer");
@@ -70,7 +70,7 @@ describe("useCommsComposer", () => {
       sentTo = await result.current.sendTest();
     });
     expect(create).toHaveBeenCalledTimes(1);
-    expect(sendTestEmail).toHaveBeenCalledWith("m1");
+    expect(sendTestEmail).toHaveBeenCalledWith({ communication_id: "m1" });
     expect(sentTo).toBe("me@example.com");
   });
 });

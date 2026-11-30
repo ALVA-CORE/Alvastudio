@@ -170,15 +170,37 @@ export const deleteCommunication = (id: string, revision: number) =>
 export const previewCommunication = (id: string) =>
   apiFetch<ApiCommunicationPreview>(`/communications/${id}/preview`);
 
+/** Every email the platform sends, for a test with made-up details. */
+export type ApiTestEmailKind =
+  | "invitation"
+  | "reset_link"
+  | "reset_requested"
+  | "reset_requested_admin"
+  | "reset_denied"
+  | "password_changed"
+  | "approval_requested_admin"
+  | "account_pending"
+  | "account_approved"
+  | "welcome"
+  | "identity_recheck"
+  | "payout_account_changed"
+  | "work_assigned_review"
+  | "work_assigned_annotation"
+  | "contributor_reported_admin"
+  | "admin_sign_in_code"
+  | "admin_recovery_code_used"
+  | "admin_recovery_codes_issued";
+
 /**
- * Sends a saved communication, draft or queued, to the signed-in admin's own
- * address and nowhere else (10 Nov). Nothing is queued or logged, and a draft
- * stays a draft. 429 past ten in an hour, with `Retry-After`.
+ * Sends a saved communication, draft or queued, or one of the platform's
+ * emails, to the signed-in admin's own address and nowhere else. Nothing is
+ * queued or logged, and a draft stays a draft. 429 past ten in an hour, with
+ * `Retry-After`.
  */
-export const sendTestEmail = (communicationId: string) =>
+export const sendTestEmail = (body: { communication_id: string } | { kind: ApiTestEmailKind }) =>
   apiFetch<{ sent_to: string; kind: string; subject: string }>("/communications/test-email", {
     method: "POST",
-    body: { communication_id: communicationId },
+    body,
   });
 
 /**

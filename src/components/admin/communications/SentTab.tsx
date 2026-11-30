@@ -7,6 +7,7 @@ import { RingChart } from "@/components/charts/ring-chart";
 import { Ring } from "@/components/charts/ring";
 import { RingCenter } from "@/components/charts/ring-center";
 import { EmailPreviewFrame } from "@/components/admin/communications/EmailPreviewFrame";
+import { PlatformEmailTest } from "@/components/admin/communications/PlatformEmailTest";
 import {
   getCommunication,
   previewCommunication,
@@ -153,6 +154,7 @@ export function SentTab({ version }: { version: number }) {
           transition={{ duration: 0.2 }}
           className="space-y-4"
         >
+          <PlatformEmailTest />
           {rows === null ? (
             <div className="space-y-2">
               <div className="h-36 animate-pulse rounded-2xl bg-alva-surface" />
