@@ -193,7 +193,7 @@ export function useCommsComposer() {
         : await createCommunication(toDraft(false));
       setDraft(saved);
       setStage({ kind: "idle" });
-      const sent = await sendTestEmail(saved.id);
+      const sent = await sendTestEmail({ communication_id: saved.id });
       return sent.sent_to;
     } catch (cause) {
       if (cause instanceof ApiError && cause.status === 409) setDraft(null);

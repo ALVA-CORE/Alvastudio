@@ -70,6 +70,10 @@ vi.mock("@/lib/api/users", async (importOriginal) => ({
   })),
 }));
 
+/* An empty history at once. Unmocked, the empty text waited on a real
+   request failing, which under load took longer than the test waits. */
+vi.mock("@/lib/api/audit", () => ({ auditLog: vi.fn(async () => ({ items: [], total: 0 })) }));
+
 import { alvaToast } from "@/lib/alva-toast";
 import { UserDetailPanel } from "../UserDetailPanel";
 import { ADMIN_USERS } from "@/test/adminFixtures";
@@ -111,8 +115,8 @@ describe("UserDetailPanel", () => {
   });
 
   it("switches to the audit log, one list with no filter on it", async () => {
-    /* The history comes from `GET /audit` now, which this test does not
-       stand up, so the timeline shows its empty state.
+    /* The history comes from `GET /audit`, mocked empty above, so the
+       timeline shows its empty state.
 
        What is asserted is that nothing splits it. Sign-ins are interleaved
        with everything else rather than sitting behind a tab or a pill: the
@@ -333,7 +337,7 @@ describe("intern approval", () => {
 });
 
 describe("the role picker", () => {
-  it("greys out Admin once three admins exist, but not for one already", () => {
+  it("greys out Admin at the admin cap, but not for one already", () => {
     expect(roleOptions(true).find((option) => option.value === "admin")).toMatchObject({ disabled: true });
     expect(roleOptions(true, "admin").find((option) => option.value === "admin")).toMatchObject({ disabled: false });
     expect(roleOptions(false).find((option) => option.value === "admin")).toMatchObject({ disabled: false });

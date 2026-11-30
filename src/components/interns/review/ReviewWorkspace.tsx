@@ -47,7 +47,6 @@ export function ReviewWorkspace({
           onSubmit={onSubmit}
           isSubmitting={isSubmitting}
           readOnly={readOnly}
-          askReadAsPrompt={item.mode === "Stimuli"}
           onFlag={onFlag}
         />
       </div>

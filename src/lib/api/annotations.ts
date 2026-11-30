@@ -233,11 +233,13 @@ export type ApiAnnotationCounts = {
   total: number;
   /** Every status, 0 included. */
   by_status: Record<ApiAnnotationStatus, number>;
+  /** Drafts nobody has touched yet, dealt or claimed: a part of `by_status.draft`. */
+  not_started: number;
   /** Sessions waiting to be claimed: the depth of `GET /annotations/queue`. */
   claimable_sessions: number;
   /** Narrations waiting in the pool: the depth of `GET /annotations/narrations/queue`. */
   claimable_narrations: number;
-  /** Narrations an annotator holds, still draft or sent back. */
+  /** Narrations an annotator holds, still draft or sent back, dealt ones included. */
   narrations_in_progress: number;
   /** Each author's annotations by status, most first. */
   by_annotator: {

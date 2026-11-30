@@ -160,7 +160,6 @@ export function useReviewItem(id: string | undefined) {
           q_clear_audible: answers.audible || undefined,
           q_matches_prompt: answers.matchesPrompt || undefined,
           q_natural_intelligible: answers.natural || undefined,
-          q_read_as_prompt: answers.readAsPrompt ? answers.readAsPrompt === "yes" : undefined,
           verdict,
           flag,
         });

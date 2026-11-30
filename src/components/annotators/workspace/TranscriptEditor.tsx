@@ -44,6 +44,9 @@ import { TranscriptSegmentRow } from "./TranscriptSegmentRow";
  * timecodes above and below lands around 140px.
  */
 const ESTIMATED_ROW_HEIGHT = 140;
+/* Room above the first segment for the back arrow and undo/redo floating
+   over the panel's top, with a gap below them. */
+const FLOATING_CONTROLS_ROOM = 64;
 
 /** Past this distance (px) a scroll jumps instead of animating. */
 const SMOOTH_SCROLL_LIMIT = 1200;
@@ -175,6 +178,7 @@ export function TranscriptEditor({
     count: segments.length,
     getScrollElement: () => scrollRef.current,
     estimateSize: () => ESTIMATED_ROW_HEIGHT,
+    paddingStart: FLOATING_CONTROLS_ROOM,
     overscan: 8,
     // Keyed by segment id so a measured height follows its segment through inserts and
     // deletes instead of sticking to a positional slot.

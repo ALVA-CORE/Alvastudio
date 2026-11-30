@@ -122,9 +122,11 @@ export default function AdminAnnotationsPage() {
   const breakdown = useMemo(() => annotatorBreakdown(summary?.by_annotator ?? []), [summary]);
 
   /* Every count is the server's, over all annotations, whatever the table
-     shows. "In progress" is drafts: the API has no other in-progress status. */
+     shows. "In progress" is drafts someone has touched; dealt and claimed
+     ones nobody has opened are "not started" (30 Nov). */
   const approved = summary?.by_status.approved ?? 0;
-  const inFlight = summary?.by_status.draft ?? 0;
+  const notStarted = summary?.not_started ?? 0;
+  const inFlight = (summary?.by_status.draft ?? 0) - notStarted;
   const rework = summary?.by_status.needs_rework ?? 0;
   const claimable = summary?.claimable_sessions ?? 0;
   const claimableNarrations = summary?.claimable_narrations ?? 0;
@@ -248,6 +250,7 @@ export default function AdminAnnotationsPage() {
         <MetricCard
           title="In progress"
           value={String(inFlight)}
+          trend={{ label: notStarted > 0 ? `${notStarted} not started` : "", neutral: true }}
           icon={ClockCircle}
         />
         <MetricCard
@@ -326,19 +329,20 @@ export default function AdminAnnotationsPage() {
           </dl>
         </AlvaChartCard>
 
-        {/* Stimuli clips an admin sent from Reviews: in the pool, or claimed. */}
+        {/* Approved Stimuli clips, sent automatically (28 Nov): in the pool,
+            or on an annotator's desk. */}
         <AlvaChartCard
           title="Narrations"
           emptyMessage={
             claimableNarrations + narrationsInProgress === 0
-              ? { title: "None sent yet", description: "Send approved Stimuli clips from Reviews." }
+              ? { title: "None yet", description: "Approved Stimuli clips come here automatically." }
               : undefined
           }
         >
           <SharePie
             slices={[
               { label: "Waiting", hours: claimableNarrations },
-              { label: "In progress", hours: narrationsInProgress },
+              { label: "With annotators", hours: narrationsInProgress },
             ]}
             centerLabel="narrations"
             valueSuffix=""

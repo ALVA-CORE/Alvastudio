@@ -23,6 +23,7 @@ import type { AnnotatorSession } from "@/data/annotators/sessions";
 import { TranscriptDraftBanner } from "@/components/annotators/workspace/TranscriptDraftBanner";
 import { SpeakerLinkProvider } from "@/components/annotators/workspace/speaker-link-context";
 import type { ApiDraftTranscript } from "@/lib/api/annotations";
+import { cn } from "@/lib/utils";
 
 /**
  * Assembles the workspace.
@@ -80,6 +81,7 @@ export function AnnotationWorkspace({
   const navigate = useNavigate();
   /* A narration has one speaker, never named: no picker, no voices to link. */
   const narration = session.kind === "narration";
+  const flaggable = narration && Boolean(session.recordingId);
   const listPath = narration ? "/annotator/narrations" : "/annotator/sessions";
   const linkSpeakers = narration ? undefined : onLinkSpeakers;
   const store = useAnnotationStore();
@@ -180,20 +182,6 @@ export function AnnotationWorkspace({
               floor, so the editing surface reads as a document. */}
           {/* The back arrow and undo/redo float on the transcript, not the
               page: a banner above it pushes them down with it. */}
-          {/* A narration that isn't a real attempt: flag it, or report who
-              recorded it. The annotator is never told who that is. */}
-          {narration && session.recordingId ? (
-            <div className="flex shrink-0 justify-end gap-2">
-              <TextureButton variant="minimal" size="sm" className="w-auto" onClick={() => setDialog("report")}>
-                Report contributor
-              </TextureButton>
-              <TextureButton variant="minimal" size="sm" className="w-auto" onClick={() => setDialog("flag")}>
-                <Flag size={15} weight="Outline" />
-                Flag
-              </TextureButton>
-            </div>
-          ) : null}
-
           <div className="relative min-h-0 flex-1">
             <WorkspaceFloatingControls
               onBack={handleBack}
@@ -202,9 +190,23 @@ export function AnnotationWorkspace({
             />
             <div className="h-full overflow-hidden rounded-2xl border border-alva-border bg-alva-card">
               <SpeakerLinkProvider onLink={linkSpeakers}>
-                <TranscriptEditor className="h-full" hideSpeakers={narration} />
+                {/* Room under the text for the buttons floating over it. */}
+                <TranscriptEditor className={cn("h-full", flaggable && "pb-16")} hideSpeakers={narration} />
               </SpeakerLinkProvider>
             </div>
+            {/* A narration that isn't a real attempt: flag it, or report who
+                recorded it. The annotator is never told who that is. */}
+            {flaggable ? (
+              <div className="absolute bottom-3 right-3 z-10 flex gap-2">
+                <TextureButton variant="minimal" size="sm" className="w-auto" onClick={() => setDialog("report")}>
+                  Report contributor
+                </TextureButton>
+                <TextureButton variant="minimal" size="sm" className="w-auto" onClick={() => setDialog("flag")}>
+                  <Flag size={15} weight="Outline" />
+                  Flag
+                </TextureButton>
+              </div>
+            ) : null}
           </div>
 
           <TimelineDock

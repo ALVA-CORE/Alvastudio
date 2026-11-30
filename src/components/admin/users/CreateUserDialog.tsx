@@ -55,7 +55,7 @@ export function CreateUserDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onCreate: (draft: NewUserDraft) => void;
-  /** Three admins exist, so Admin is greyed out. */
+  /** The admin cap is reached, so Admin is greyed out. */
   adminsFull?: boolean;
 }) {
   const [draft, setDraft] = useState<NewUserDraft>(EMPTY);
